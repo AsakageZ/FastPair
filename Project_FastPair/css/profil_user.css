@@ -1,0 +1,326 @@
+/* =============================================
+   FastPair - Profil User CSS
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-page:           #eef2f7;
+    --bg-white:          #ffffff;
+    --bg-input:          #f8f9fb;
+    --accent-blue:       #2563eb;
+    --accent-blue-light: #dbeafe;
+    --text-primary:      #111827;
+    --text-secondary:    #6b7280;
+    --text-muted:        #9ca3af;
+    --border:            #e5e7eb;
+    --border-input:      #d1d5db;
+    --shadow-card:       0 4px 24px rgba(0, 0, 0, 0.08);
+    --radius-card:       20px;
+    --radius-avatar:     50%;
+    --radius-btn:        50px;
+    --font:              'Plus Jakarta Sans', sans-serif;
+    --nav-height:        68px;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* ---- HEADER / NAV ---- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    gap: 32px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+}
+
+.logo svg {
+    color: var(--accent-blue);
+}
+
+nav {
+    margin-left: auto;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: color 0.2s, background 0.2s;
+}
+
+nav ul li a:hover {
+    color: var(--accent-blue);
+    background: var(--accent-blue-light);
+}
+
+nav ul li a.active {
+    color: var(--accent-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nav-notif {
+    align-self: center;
+    display: flex;
+}
+
+/* ---- PAGE WRAPPER ---- */
+.page-wrapper {
+    min-height: calc(100vh - var(--nav-height));
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 24px;
+}
+
+/* ---- PROFIL CARD ---- */
+.profil-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 44px 52px 40px;
+    width: 100%;
+    max-width: 520px;
+}
+
+.profil-card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+    padding-bottom: 20px;
+}
+
+.form-divider {
+    border: none;
+    border-top: 1.5px solid var(--border);
+    width: 220px;
+    max-width: 100%;
+    color: #c0c0c0;
+    margin-bottom: 36px;
+}
+
+/* ---- AVATAR ---- */
+.avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.avatar-wrap img {
+    width: 100px;
+    height: 100px;
+    border-radius: var(--radius-avatar);
+    object-fit: cover;
+    border: 3px solid var(--accent-blue-light);
+    background: var(--bg-input);
+}
+
+.avatar-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.avatar-role-admin {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    background: #fef3c7;
+    color: #b45309;
+    text-transform: capitalize;
+}
+
+.avatar-role-user{
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    background: var(--accent-blue-light);
+    color: var(--accent-blue);
+    text-transform: capitalize;
+}
+
+/* ---- INFO LIST ---- */
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 36px;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.info-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 14px 18px;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row:hover {
+    background: var(--bg-input);
+}
+
+.info-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    min-width: 130px;
+    flex-shrink: 0;
+    padding-top: 1px;
+}
+
+.info-value {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+/* ---- ACTION BUTTONS ---- */
+.profil-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-edit-profil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px;
+    border-radius: var(--radius-btn);
+    border: none;
+    background: var(--accent-blue);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.15s;
+}
+
+.btn-edit-profil:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.btn-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px;
+    border-radius: var(--radius-btn);
+    border: 1.5px solid var(--border-input);
+    background: #f3f4f6;
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+}
+
+.btn-logout:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #dc2626;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1100px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    header {
+        padding: 0 20px;
+    }
+
+    .hero {
+        padding: 36px 20px 20px;
+    }
+
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .section-label {
+        padding: 0 20px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        padding: 0 20px 16px;
+    }
+
+    nav ul li a {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+    }
+}

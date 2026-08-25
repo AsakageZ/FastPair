@@ -1,0 +1,129 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter;
+    background: #F0F7FF;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+}
+
+body h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 19px;
+}
+
+.card {
+    width: 420px;
+    height: auto;
+    border-radius: 20px;
+    background: #FFFBFB;
+    box-shadow: 0 0 4px 4px rgba(204, 212, 224, 0.09);
+    margin: 107px auto;
+    padding: 20px 59px;
+}
+
+.form-grid {
+    display: grid;
+    text-align: left;
+    justify-content: center;
+    column-gap: 39px;
+}
+
+.form-group {
+    align-items: center;
+    margin: 0 auto;
+}
+
+.form-group label {
+    font-size: 15px;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 371px;
+    height: 43px;
+    border-radius: 15px;
+    background: #FFFBFB;
+    box-shadow: 0 0 4px 4px rgba(204, 212, 224, 0.25);
+    border: none;
+    margin-top: 10px;
+}
+
+button {
+    align-self: center;
+    width: 366px;
+    height: 49px;
+    border-radius: 15px;
+    background: #C5ECFF;
+    box-shadow: 0 0 4px 4px rgba(204, 212, 224, 0.25);
+    border: none;
+    font-size: 20px;
+    font-weight: 500px;
+    margin-top: 41px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #A0D8FF;
+}
+
+.container-btn {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+#atau {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 50px 0;
+    font-size: 20px;
+    column-gap: 25px;
+    justify-content: center;
+}
+
+#atau::before,
+#atau::after {
+    content: "";
+    width: 200px;
+    border-bottom: 1px solid #999;
+}
+
+#atau span {
+    margin: 0 10px;
+    color: #000;
+}
+
+#belum-punya-akun {
+    text-align: center;
+    font-size: 18px;
+}
+
+#register-link {
+    color: #267EDC;
+    text-decoration: none;
+    transition: 0.5s;
+}
+
+#register-link:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    padding: 20px 48px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #9ca3af;
+}

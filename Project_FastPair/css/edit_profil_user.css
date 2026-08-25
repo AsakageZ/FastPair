@@ -1,0 +1,355 @@
+/* =============================================
+   FastPair - Edit Profil CSS
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-page:           #eef2f7;
+    --bg-white:          #ffffff;
+    --bg-input:          #f8f9fb;
+    --accent-blue:       #2563eb;
+    --accent-blue-light: #dbeafe;
+    --text-primary:      #111827;
+    --text-secondary:    #6b7280;
+    --text-muted:        #9ca3af;
+    --border:            #e5e7eb;
+    --border-input:      #d1d5db;
+    --shadow-card:       0 4px 24px rgba(0, 0, 0, 0.08);
+    --radius-card:       20px;
+    --radius-input:      12px;
+    --radius-avatar:     50%;
+    --radius-btn:        50px;
+    --font:              'Plus Jakarta Sans', sans-serif;
+    --nav-height:        68px;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* ---- HEADER / NAV ---- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    gap: 32px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+}
+
+.logo svg {
+    color: var(--accent-blue);
+}
+
+nav {
+    margin-left: auto;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: color 0.2s, background 0.2s;
+}
+
+nav ul li a:hover {
+    color: var(--accent-blue);
+    background: var(--accent-blue-light);
+}
+
+nav ul li a.active {
+    color: var(--accent-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nav-notif {
+    align-self: center;
+    display: flex;
+}
+
+/* ---- PAGE WRAPPER ---- */
+.page-wrapper {
+    min-height: calc(100vh - var(--nav-height));
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 24px;
+}
+
+/* ---- FORM CARD ---- */
+.form-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 44px 52px 40px;
+    width: 100%;
+    max-width: 560px;
+}
+
+.form-card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--border);
+    margin-bottom: 32px;
+}
+
+/* ---- AVATAR UPLOAD ---- */
+.avatar-upload-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.avatar-preview {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+.avatar-preview img {
+    width: 100px;
+    height: 100px;
+    border-radius: var(--radius-avatar);
+    object-fit: cover;
+    border: 3px solid var(--accent-blue-light);
+    background: var(--bg-input);
+    display: block;
+}
+
+/* Overlay kamera di atas avatar */
+.avatar-preview label {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-avatar);
+    background: rgba(37, 99, 235, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.avatar-preview:hover label {
+    opacity: 1;
+}
+
+.avatar-preview label svg {
+    color: #fff;
+}
+
+.avatar-preview input[type="file"] {
+    display: none;
+}
+
+.avatar-upload-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* ---- FORM FIELDS ---- */
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Dua kolom untuk latitude & longitude */
+.field-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.field-group input[type="text"] {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-input);
+    border-radius: var(--radius-input);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-group input[type="text"]:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: var(--bg-white);
+}
+
+.field-group textarea {
+    margin-top: 4px;
+    width: 100%;
+    min-height: 100px;
+    padding: 13px 16px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-input);
+    border-radius: var(--radius-input);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    outline: none;
+    resize: vertical;
+    line-height: 1.6;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-group textarea:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: var(--bg-white);
+}
+
+.field-group select {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-input);
+    border-radius: var(--radius-input);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-group select:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: var(--bg-white);
+}
+
+/* Hint teks kecil di bawah field */
+.field-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: -4px;
+}
+
+/* ---- ACTION BUTTONS ---- */
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 32px;
+}
+
+.btn-simpan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px;
+    border-radius: var(--radius-btn);
+    border: none;
+    background: var(--accent-blue);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.15s;
+}
+
+.btn-simpan:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.btn-batal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px;
+    border-radius: var(--radius-btn);
+    border: 1.5px solid var(--border-input);
+    background: #f3f4f6;
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+}
+
+.btn-batal:hover {
+    background: var(--border);
+    color: var(--text-primary);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 680px) {
+    header { padding: 0 20px; }
+    .form-card { padding: 28px 20px 24px; }
+    .field-row-2 { grid-template-columns: 1fr; }
+    nav ul li a { padding: 6px 10px; font-size: 0.82rem; }
+}

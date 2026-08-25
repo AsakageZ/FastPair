@@ -1,0 +1,384 @@
+/* =============================================
+   FastPair - Edit Detail Servis CSS
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-page:           #eef2f7;
+    --bg-white:          #ffffff;
+    --bg-input:          #f8f9fb;
+    --accent-blue:       #2563eb;
+    --accent-blue-light: #dbeafe;
+    --text-primary:      #111827;
+    --text-secondary:    #6b7280;
+    --text-muted:        #9ca3af;
+    --border:            #e5e7eb;
+    --border-input:      #d1d5db;
+    --shadow-card:       0 4px 24px rgba(0, 0, 0, 0.08);
+    --radius-card:       20px;
+    --radius-input:      12px;
+    --radius-btn:        50px;
+    --font:              'Plus Jakarta Sans', sans-serif;
+    --nav-height:        68px;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* ---- HEADER / NAV ---- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    gap: 32px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+}
+
+.logo svg {
+    color: var(--accent-blue);
+}
+
+nav {
+    margin-left: auto;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: color 0.2s, background 0.2s;
+}
+
+nav ul li a:hover {
+    color: var(--accent-blue);
+    background: var(--accent-blue-light);
+}
+
+nav ul li a.active {
+    color: var(--accent-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nav-notif {
+    align-self: center;
+    display: flex;
+}
+
+/* ---- PAGE WRAPPER ---- */
+.page-wrapper {
+    min-height: calc(100vh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+}
+
+/* ---- FORM CARD ---- */
+.form-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 44px 52px 40px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.form-card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--border);
+    margin-bottom: 32px;
+}
+
+/* ---- FOTO PREVIEW ---- */
+.foto-preview-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-input);
+    border: 1.5px solid var(--border-input);
+    background: var(--bg-input);
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.foto-preview-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ---- FORM FIELDS ---- */
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Upload area */
+.upload-area {
+    position: relative;
+    border: 1.5px dashed var(--border-input);
+    border-radius: var(--radius-input);
+    background: var(--bg-input);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    overflow: hidden;
+}
+
+.upload-area:hover {
+    border-color: var(--accent-blue);
+    background: #f0f6ff;
+}
+
+.upload-area input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.upload-area svg {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.upload-area-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.upload-area-text strong {
+    display: block;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+/* Text input */
+.field-group input[type="text"] {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-input);
+    border-radius: var(--radius-input);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-group input[type="text"]:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: var(--bg-white);
+}
+
+/* Select */
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper select {
+    width: 100%;
+    padding: 13px 40px 13px 16px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-input);
+    border-radius: 13px;
+    font-family: var(--font);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.select-wrapper select:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: var(--bg-white);
+}
+
+.select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--text-secondary);
+    pointer-events: none;
+}
+
+/* Textarea */
+.field-group textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 13px 16px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-input);
+    border-radius: var(--radius-input);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    outline: none;
+    resize: vertical;
+    line-height: 1.6;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-group textarea:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: var(--bg-white);
+}
+
+.field-group input[type="number"] {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-input);
+    border-radius: var(--radius-input);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-group input[type="number"]:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: var(--bg-white);
+}
+
+/* ---- ACTION BUTTONS ---- */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.btn-kembali {
+    padding: 12px 32px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border-input);
+    background: #f3f4f6;
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+}
+
+.btn-kembali:hover {
+    background: var(--border);
+    color: var(--text-primary);
+}
+
+.btn-update {
+    padding: 12px 36px;
+    border-radius: 13px;
+    border: none;
+    background: var(--accent-blue-light);
+    color: var(--accent-blue);
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.18s, color 0.18s, transform 0.15s;
+}
+
+.btn-update:hover {
+    background: var(--accent-blue);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 680px) {
+    header { padding: 0 20px; }
+    .form-card { padding: 28px 20px 24px; }
+    nav ul li a { padding: 6px 10px; font-size: 0.82rem; }
+}

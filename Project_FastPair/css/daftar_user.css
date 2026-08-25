@@ -1,0 +1,417 @@
+/* =============================================
+   FastPair - Daftar User (Admin) CSS
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-page:           #eef2f7;
+    --bg-white:          #ffffff;
+    --bg-input:          #f8f9fb;
+    --accent-blue:       #2563eb;
+    --accent-blue-light: #dbeafe;
+    --accent-red:        #dc2626;
+    --accent-red-light:  #fee2e2;
+    --text-primary:      #111827;
+    --text-secondary:    #6b7280;
+    --text-muted:        #9ca3af;
+    --border:            #e5e7eb;
+    --border-input:      #d1d5db;
+    --shadow-card:       0 4px 24px rgba(0, 0, 0, 0.08);
+    --radius-card:       20px;
+    --radius-badge:      20px;
+    --radius-btn:        50px;
+    --font:              'Plus Jakarta Sans', sans-serif;
+    --nav-height:        68px;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* ==============================
+   HEADER / NAV
+   ============================== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    gap: 32px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+}
+
+.logo svg { color: var(--accent-blue); }
+
+nav { margin-left: auto; }
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: color 0.2s, background 0.2s;
+}
+
+nav ul li a:hover {
+    color: var(--accent-blue);
+    background: var(--accent-blue-light);
+}
+
+nav ul li a.active {
+    color: var(--accent-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ==============================
+   PAGE LAYOUT
+   ============================== */
+.page-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 48px 60px;
+}
+
+/* ==============================
+   PAGE HEADER
+   ============================== */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+/* ==============================
+   INFO ROW
+   ============================== */
+.info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.info-row strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* ==============================
+   TABLE CARD
+   ============================== */
+.table-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+/* ==============================
+   TABLE
+   ============================== */
+.table-wrap {
+    overflow-x: auto;
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+}
+
+thead tr {
+    background: #DDF4FF;
+    border-bottom: 2px solid var(--border);
+}
+
+thead th {
+    padding: 14px 20px;
+    font-size: 0.80rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+/* Kolom foto lebih sempit */
+thead th:first-child,
+tbody td:first-child {
+    width: 72px;
+    text-align: center;
+}
+
+thead th:nth-child(4),
+tbody td:nth-child(4) {
+    width: 72px;
+    text-align: center;
+}
+
+/* Kolom aksi rata tengah */
+thead th:last-child,
+tbody td:last-child {
+    text-align: center;
+    width: 140px;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f5f8ff;
+}
+
+tbody td {
+    padding: 14px 20px;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+/* ==============================
+   AVATAR DI TABEL
+   ============================== */
+.avatar-td img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-blue-light);
+    background: var(--bg-input);
+    display: block;
+    margin: 0 auto;
+}
+
+/* ==============================
+   BADGE ROLE
+   ============================== */
+.badge {
+    display: inline-block;
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: var(--radius-badge);
+}
+
+.badge-admin {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.badge-user {
+    background: var(--accent-blue-light);
+    color: var(--accent-blue);
+}
+
+/* ==============================
+   AKSI BUTTONS
+   ============================== */
+.btn-lihat,
+.btn-hapus {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: var(--font);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, transform 0.15s;
+    border: none;
+}
+
+.btn-lihat {
+    background: var(--accent-blue-light);
+    color: var(--accent-blue);
+}
+
+.btn-lihat:hover {
+    background: var(--accent-blue);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-hapus {
+    background: var(--accent-red-light);
+    color: var(--accent-red);
+}
+
+.btn-hapus:hover {
+    background: var(--accent-red);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.aksi-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* ==============================
+   EMPTY STATE
+   ============================== */
+.empty-row td {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* ==============================
+   PAGINATION
+   ============================== */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.pagination a,
+.pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: var(--radius-btn);
+    font-family: var(--font);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: background 0.18s, color 0.18s;
+}
+
+.pagination a.page-num {
+    background: var(--bg-white);
+    color: var(--text-secondary);
+    border-color: var(--border);
+}
+
+.pagination a.page-num:hover {
+    background: var(--accent-blue-light);
+    color: var(--accent-blue);
+    border-color: var(--accent-blue-light);
+}
+
+.pagination span.page-num-active {
+    background: var(--accent-blue);
+    color: #fff;
+    border-color: var(--accent-blue);
+    cursor: default;
+}
+
+.pagination a.page-prev,
+.pagination a.page-next {
+    background: var(--bg-white);
+    color: var(--text-secondary);
+    border-color: var(--border);
+}
+
+.pagination a.page-prev:hover,
+.pagination a.page-next:hover {
+    background: var(--accent-blue);
+    color: #fff;
+    border-color: var(--accent-blue);
+}
+
+.pagination span.page-disabled {
+    background: var(--bg-input);
+    color: var(--text-muted);
+    border-color: var(--border);
+    cursor: not-allowed;
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+footer {
+    background: var(--bg-white);
+    border-top: 1px solid var(--border);
+    padding: 20px 48px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 900px) {
+    header { padding: 0 20px; }
+    .page-content { padding: 28px 16px 48px; }
+    nav ul li a { padding: 6px 10px; font-size: 0.82rem; }
+}
